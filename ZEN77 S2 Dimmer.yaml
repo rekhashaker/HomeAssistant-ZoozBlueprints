@@ -80,6 +80,7 @@ variables:
   const_local_control_param: 15
   const_local_programming_param: 26
   const_local_programming_disable: 1
+  local_control_setting: !input local_control
   
 trigger:
   - platform: event
@@ -117,7 +118,7 @@ action:
           # setup local control
           - if:
               - condition: template
-                value_template: "{{ '!input local_control' != 'undefined' }}"
+                value_template: "{{ local_control_setting | string != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control"
                 service: zwave_js.set_config_parameter

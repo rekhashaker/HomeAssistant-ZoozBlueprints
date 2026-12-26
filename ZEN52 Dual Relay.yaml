@@ -68,6 +68,10 @@ blueprint:
 mode: parallel
 max_exceeded: silent
 
+variables:
+  local_control_1_setting: !input local_control_1
+  local_control_2_setting: !input local_control_2
+
 trigger:
   - platform: event
     event_type: zwave_js_value_notification
@@ -98,7 +102,7 @@ action:
           # setup local control
           - if:
               - condition: template
-                value_template: "{{ '!input local_control_1' != 'undefined' }}"
+                value_template: "{{ local_control_1_setting | string != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control for relay1"
                 service: zwave_js.set_config_parameter
@@ -106,7 +110,7 @@ action:
                 data: { parameter: 17, value: !input local_control_1 }
           - if:
               - condition: template
-                value_template: "{{ '!input local_control_2' != 'undefined' }}"
+                value_template: "{{ local_control_2_setting | string != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control for relay2"
                 service: zwave_js.set_config_parameter

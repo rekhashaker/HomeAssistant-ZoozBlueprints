@@ -46,6 +46,9 @@ blueprint:
 mode: parallel
 max_exceeded: silent
 
+variables:
+  local_control_setting: !input local_control
+
 trigger:
   - platform: event
     event_type: zwave_js_value_notification
@@ -76,7 +79,7 @@ action:
           # setup local control
           - if:
               - condition: template
-                value_template: "{{ '!input local_control' != 'undefined' }}"
+                value_template: "{{ local_control_setting | string != 'undefined' }}"
             then:
               - alias: "zwavejs: Setup local control"
                 service: zwave_js.set_config_parameter
